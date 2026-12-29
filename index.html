@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -8,14 +9,23 @@
     <meta name="description" content="OMSBot – Dein Discord-Bot für Moderation, KI, XP, Games und mehr.">
 
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #0b0b12;
             color: #f5f5fa;
             line-height: 1.6;
         }
+
         header {
             position: sticky;
             top: 0;
@@ -27,10 +37,28 @@
             justify-content: space-between;
             align-items: center;
         }
-        .logo { font-size: 24px; font-weight: bold; color: #a78bfa; }
-        nav { display: flex; gap: 24px; }
-        nav a { color: #c9c9d8; text-decoration: none; font-size: 14px; }
-        nav a:hover { color: #a78bfa; }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #a78bfa;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav a {
+            color: #c9c9d8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
         .hero {
             min-height: 570px;
             padding: 110px 20px;
@@ -39,8 +67,11 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            background: radial-gradient(ellipse at top, #302052 0%, transparent 65%), #0b0b12;
+            background:
+                radial-gradient(ellipse at top, #302052 0%, transparent 65%),
+                #0b0b12;
         }
+
         .tag {
             color: #c4b5fd;
             border: 1px solid #7656b5;
@@ -51,9 +82,24 @@
             letter-spacing: 2px;
             margin-bottom: 25px;
         }
-        .hero h1 { font-size: clamp(48px, 8vw, 82px); line-height: 1.1; margin-bottom: 20px; }
-        .hero h1 span { color: #a78bfa; }
-        .hero p { color: #aaaabd; max-width: 600px; font-size: 18px; margin-bottom: 32px; }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 82px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #a78bfa;
+        }
+
+        .hero p {
+            color: #aaaabd;
+            max-width: 600px;
+            font-size: 18px;
+            margin-bottom: 32px;
+        }
+
         .button {
             display: inline-block;
             padding: 13px 25px;
@@ -64,15 +110,34 @@
             font-weight: bold;
             transition: 0.2s;
         }
-        .button:hover { background: #986ff0; transform: translateY(-2px); }
-        section { padding: 85px 8%; }
-        .section-title { text-align: center; font-size: 34px; margin-bottom: 12px; }
-        .section-subtitle { text-align: center; color: #9999ad; margin-bottom: 45px; }
+
+        .button:hover {
+            background: #986ff0;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 85px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #9999ad;
+            margin-bottom: 45px;
+        }
+
         .features {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 20px;
         }
+
         .feature {
             background: #151522;
             border: 1px solid #29293d;
@@ -80,57 +145,38 @@
             padding: 28px;
             transition: 0.2s;
         }
-        .feature:hover { border-color: #8056d9; transform: translateY(-4px); }
-        .feature .symbol { font-size: 30px; margin-bottom: 15px; }
-        .feature h3 { color: #c4b5fd; margin-bottom: 10px; }
-        .feature p { color: #a5a5b8; font-size: 14px; }
-        .about { background: #11111c; text-align: center; }
-        .about-intro { max-width: 750px; margin: 0 auto 48px; color: #aaaabd; }
-        .team {
-            max-width: 760px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
+
+        .feature:hover {
+            border-color: #8056d9;
+            transform: translateY(-4px);
         }
-        .team-member {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+
+        .feature .symbol {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            color: #c4b5fd;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #a5a5b8;
+            font-size: 14px;
+        }
+
+        .about {
+            background: #11111c;
             text-align: center;
-            gap: 8px;
         }
-        .team-member.owner { width: 100%; }
-        .team-member.tester { width: 100%; }
-        .team-avatar {
-            display: block;
-            object-fit: cover;
-            border-radius: 18px;
-            border: 2px solid #8056d9;
-            box-shadow: 0 0 28px rgba(128, 86, 217, 0.22);
-            background: #191927;
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            color: #aaaabd;
         }
-        .owner .team-avatar { width: 190px; height: 190px; }
-        .tester .team-avatar {
-            width: 112px;
-            height: 112px;
-            border-color: #555575;
-            box-shadow: 0 0 20px rgba(110, 110, 150, 0.16);
-        }
-        .team-name { font-size: 22px; font-weight: 700; color: #f5f5fa; }
-        .tester .team-name { font-size: 18px; }
-        .team-role {
-            display: inline-block;
-            border-radius: 30px;
-            padding: 4px 13px;
-            font-size: 11px;
-            font-weight: bold;
-            letter-spacing: 1.4px;
-        }
-        .owner .team-role { color: #f6d58a; background: #382d1b; border: 1px solid #806638; }
-        .tester .team-role { color: #b9c9ff; background: #20283e; border: 1px solid #4d5e8a; }
-        .team-description { color: #9999ad; font-size: 13px; }
+
         .legal-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -138,6 +184,7 @@
             max-width: 800px;
             margin: auto;
         }
+
         .legal-card {
             background: #151522;
             border: 1px solid #29293d;
@@ -145,16 +192,34 @@
             padding: 25px;
             text-align: center;
         }
-        .legal-card h3 { margin-bottom: 10px; color: #c4b5fd; }
-        .legal-card p { color: #aaaabd; font-size: 14px; }
+
+        .legal-card h3 {
+            margin-bottom: 10px;
+            color: #c4b5fd;
+        }
+
+        .legal-card p {
+            color: #aaaabd;
+            font-size: 14px;
+        }
+
         .legal-card a {
             display: inline-block;
             margin-top: 15px;
             color: #b69aff;
             text-decoration: none;
         }
-        .contact { background: #11111c; text-align: center; }
-        .contact a { color: #b69aff; text-decoration: none; }
+
+        .contact {
+            background: #11111c;
+            text-align: center;
+        }
+
+        .contact a {
+            color: #b69aff;
+            text-decoration: none;
+        }
+
         footer {
             border-top: 1px solid #29293d;
             padding: 25px 8%;
@@ -162,18 +227,31 @@
             color: #77778b;
             font-size: 13px;
         }
+
         @media (max-width: 600px) {
-            header { flex-direction: column; gap: 12px; }
-            nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
-            section { padding: 65px 6%; }
-            .owner .team-avatar { width: 160px; height: 160px; }
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            section {
+                padding: 65px 6%;
+            }
         }
     </style>
 </head>
 
 <body>
+
 <header>
     <div class="logo">OMSBot</div>
+
     <nav>
         <a href="#home">Home</a>
         <a href="#features">Features</a>
@@ -184,106 +262,154 @@
 </header>
 
 <main>
+
     <section class="hero" id="home">
         <div class="tag">OFFICIAL OMSBOT WEBSITE</div>
+
         <h1>Meet <span>OMSBot.</span></h1>
+
         <p>
             Dein Discord. Deine Kontrolle.
             Moderation, künstliche Intelligenz, XP,
             Games und vieles mehr – vereint in einem Bot.
         </p>
-        <a class="button" href="#features">Features entdecken</a>
+
+        <a class="button" href="#features">
+            Features entdecken
+        </a>
     </section>
 
     <section id="features">
         <h2 class="section-title">Was OMSBot kann</h2>
-        <p class="section-subtitle">Viele Funktionen. Ein Bot. Dein Discord-Server.</p>
+
+        <p class="section-subtitle">
+            Viele Funktionen. Ein Bot. Dein Discord-Server.
+        </p>
+
         <div class="features">
+
             <div class="feature">
                 <div class="symbol">🤖</div>
                 <h3>AI Assistant</h3>
-                <p>Ein KI-Assistent, der Fragen beantwortet und berechtigte Aktionen ausführen kann.</p>
+                <p>
+                    Ein KI-Assistent, der Fragen beantwortet
+                    und berechtigte Aktionen ausführen kann.
+                </p>
             </div>
+
             <div class="feature">
                 <div class="symbol">🛡️</div>
                 <h3>Moderation</h3>
-                <p>Umfangreiche Moderationsfunktionen für die Verwaltung deines Servers.</p>
+                <p>
+                    Umfangreiche Moderationsfunktionen
+                    für die Verwaltung deines Servers.
+                </p>
             </div>
+
             <div class="feature">
                 <div class="symbol">⭐</div>
                 <h3>XP & Levels</h3>
-                <p>Belohne Aktivität mit Erfahrungspunkten, Levels und Erfolgen.</p>
+                <p>
+                    Belohne Aktivität mit Erfahrungspunkten,
+                    Levels und Erfolgen.
+                </p>
             </div>
+
             <div class="feature">
                 <div class="symbol">🎮</div>
                 <h3>Games</h3>
-                <p>Verschiedene Spiele, Quizze, Schach und Turniere.</p>
+                <p>
+                    Verschiedene Spiele, Quizze,
+                    Schach und Turniere.
+                </p>
             </div>
+
             <div class="feature">
                 <div class="symbol">🎫</div>
                 <h3>Ticket System</h3>
-                <p>Organisiere Support-Anfragen direkt auf deinem Discord-Server.</p>
+                <p>
+                    Organisiere Support-Anfragen
+                    direkt auf deinem Discord-Server.
+                </p>
             </div>
+
             <div class="feature">
                 <div class="symbol">🎉</div>
                 <h3>Giveaways</h3>
-                <p>Veranstalte Gewinnspiele direkt innerhalb deines Servers.</p>
+                <p>
+                    Veranstalte Gewinnspiele
+                    direkt innerhalb deines Servers.
+                </p>
             </div>
+
         </div>
     </section>
 
     <section class="about" id="about">
         <h2 class="section-title">Über OMSBot</h2>
-        <p class="about-intro">
-            OMSBot ist ein vielseitiger Discord-Bot, der Serververwaltung,
-            Unterhaltung und KI-Funktionen miteinander verbindet.
-            Entwickelt mit dem Ziel, Discord-Server einfacher und vielseitiger zu gestalten.
+
+        <p>
+            OMSBot ist ein vielseitiger Discord-Bot,
+            der Serververwaltung, Unterhaltung und
+            KI-Funktionen miteinander verbindet.
+
+            Entwickelt mit dem Ziel, Discord-Server
+            einfacher und vielseitiger zu gestalten.
+            <br><br>
+            <strong>OMSBot – betrieben vom OMS-Team.</strong>
         </p>
-
-        <div class="team">
-            <div class="team-member owner">
-                <img class="team-avatar" src="assets/oms-jan.webp" alt="Profilbild von OMS_Jan">
-                <div class="team-name">OMS_Jan</div>
-                <span class="team-role">OWNER</span>
-                <p class="team-description">Gründer & Entwickler</p>
-            </div>
-
-            <div class="team-member tester">
-                <img class="team-avatar" src="assets/shadow.webp" alt="Profilbild von SHADOW">
-                <div class="team-name">SHADOW</div>
-                <span class="team-role">LEAD-TESTER</span>
-                <p class="team-description">Lead-Tester des OMS-Teams</p>
-            </div>
-        </div>
     </section>
 
     <section id="legal">
         <h2 class="section-title">Dokumente</h2>
-        <p class="section-subtitle">Rechtliche Informationen zu OMSBot.</p>
+
+        <p class="section-subtitle">
+            Rechtliche Informationen zu OMSBot.
+        </p>
+
         <div class="legal-grid">
+
             <div class="legal-card">
                 <h3>Nutzungsbedingungen</h3>
-                <p>Informationen über die Nutzung von OMSBot.</p>
+                <p>
+                    Informationen über die Nutzung
+                    von OMSBot.
+                </p>
                 <a href="terms.html">Dokument öffnen →</a>
             </div>
+
             <div class="legal-card">
                 <h3>Datenschutzerklärung</h3>
-                <p>Informationen zur Verarbeitung personenbezogener Daten.</p>
+                <p>
+                    Informationen zur Verarbeitung
+                    personenbezogener Daten.
+                </p>
                 <a href="privacy.html">Dokument öffnen →</a>
             </div>
+
         </div>
     </section>
 
     <section class="contact" id="contact">
         <h2 class="section-title">Kontakt</h2>
-        <p class="section-subtitle">Fragen oder Anliegen zu OMSBot?</p>
-        <p><a href="mailto:omsbot-contact.omsjan@proton.me">omsbot-contact.omsjan@proton.me</a></p>
+
+        <p class="section-subtitle">
+            Fragen oder Anliegen zu OMSBot?
+        </p>
+
+        <p>
+            <a href="mailto:omsbot-contact.omsjan@proton.me">
+                omsbot-contact.omsjan@proton.me
+            </a>
+        </p>
     </section>
+
 </main>
 
 <footer>
     <p>© 2026 OMSBot – betrieben vom OMS-Team</p>
     <p>All rights reserved.</p>
 </footer>
+
 </body>
 </html>
